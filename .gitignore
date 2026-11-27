@@ -1,0 +1,6 @@
+# Environment variables
+.env
+
+# Dependencies and build output
+node_modules/
+

@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   BRAND TOKENS — VERIFIED from https://sonshinedetailingatl.com/assets/index-*.css
+   :root { --ink:#050709; --panel:#0b0f13; --blue:#1da8ff; --muted:#9ba8b4; --white:#f7f9fb }
+   primary gradient: linear-gradient(135deg,#27b6ff,#0077c6)
+   h1 em accent: transparent fill + 1px stroke #5dc2ff + glow 0 0 28px #1da8ff2e
+   logo: /images/son-shine-logo.png   fonts: Geist + Geist Mono (woff2 on site)
+   AA note: white on brand gradient fails AA for small text (≈2.6:1 at #27b6ff),
+   so filled buttons use an AA-adjusted deep-blue gradient (#0077c6→#005a94,
+   white text ≈4.7–7.3:1). Bright blues are used with ink text or on dark bg.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-ink: #050709;
+  --color-coal: #0b0f13;
+  --color-panel: #0d1318;
+  --color-line: #ffffff14;
+  --color-brand: #1da8ff;
+  --color-brand-soft: #5dc2ff;
+  --color-brand-sky: #27b6ff;
+  --color-brand-deep: #0077c6;
+  --color-navy: #0a3d5d;
+  --color-star: #fbbc05;
+  --color-cream: #f7f9fb;
+  --color-fog: #9ba8b4;
+
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-pulse-glow: pulseGlow 5.5s ease-in-out infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-bounce-soft: bounceSoft 2.2s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.18); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+@keyframes bounceSoft {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(7px); opacity: 0.5; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 22px rgba(29, 168, 255, 0.22); }
+  50% { text-shadow: 0 0 40px rgba(93, 194, 255, 0.55); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-ink);
+}
+
+/* Signature headline accent — mirrors the site's `h1 em` rule:
+   transparent fill, 1px blue stroke, soft blue glow (animated). */
+.text-shine {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #5dc2ff;
+  text-shadow: 0 0 28px rgba(29, 168, 255, 0.3);
+  animation: glowPulse 4.5s ease-in-out infinite;
+}
+@supports not (-webkit-text-stroke: 1px black) {
+  .text-shine {
+    color: #5dc2ff;
+  }
+}
+
+/* Primary CTA — brand blue gradient, white text, AA-adjusted shades
+   (site's own button: gradient #27b6ff→#0077c6 + white text + shadow #008be040). */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0077c6, #005a94);
+  box-shadow: 0 12px 35px rgba(0, 139, 224, 0.28);
+  min-height: 46px;
+  padding: 0 22px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #006bb0, #004e82);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 42px rgba(0, 139, 224, 0.38);
+}
+.btn-lg {
+  min-height: 56px;
+  padding: 0 32px;
+  font-size: 0.9375rem;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(93, 194, 255, 0.35);
+  background: rgba(5, 7, 9, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5dc2ff;
+  min-height: 46px;
+  padding: 0 22px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.btn-ghost:hover {
+  border-color: rgba(29, 168, 255, 0.8);
+  background: rgba(29, 168, 255, 0.12);
+}
+.btn-ghost.btn-lg {
+  min-height: 56px;
+  padding: 0 32px;
+  font-size: 0.9375rem;
+}
+
+.glass {
+  background: rgba(11, 15, 19, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(5, 7, 9, 0.55) 100%);
+}
+
+/* Eyebrow label — matches site's uppercase micro-label style */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(29, 168, 255, 0.28);
+  background: rgba(29, 168, 255, 0.06);
+  padding: 0.375rem 1rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: #5dc2ff;
+}
